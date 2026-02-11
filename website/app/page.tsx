@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
+import { TalkToAIButton } from "@/components/talk-to-ai-button"
 import {
   ArrowRight,
   MessageSquare,
@@ -27,13 +28,13 @@ export default function Home() {
           </div>
 
           <div className="container relative mx-auto px-4 text-center">
-            <Badge variant="outline" className="mb-6 px-4 py-1 border-primary/20 bg-primary/5 text-primary">
+            <Badge variant="outline" className="mb-6 px-4 py-1 border-green-500/30 bg-green-500/10 text-green-600 dark:text-green-400">
               <span className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                 </span>
-                India's SME AI Partner
+                India&apos;s SME AI Partner
               </span>
             </Badge>
 
@@ -48,16 +49,16 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="h-12 px-8 font-semibold w-full sm:w-auto" asChild>
-                <Link href="/contact">Talk to Our AI Assistant</Link>
-              </Button>
+              <TalkToAIButton size="lg" className="h-12 px-8 font-semibold w-full sm:w-auto">
+                Talk to Our AI Assistant
+              </TalkToAIButton>
               <Button
                 size="lg"
                 variant="outline"
                 className="h-12 px-8 font-semibold w-full sm:w-auto bg-transparent"
                 asChild
               >
-                <Link href="/contact">Schedule AI Consultation</Link>
+                <Link href="/contact">Request AI Consultation</Link>
               </Button>
             </div>
 
@@ -232,18 +233,15 @@ export default function Home() {
                   className="h-14 px-10 text-lg font-bold w-full sm:w-auto hover:scale-105 transition-transform"
                   asChild
                 >
-                  <Link href="/contact">Start Your AI Audit</Link>
+                  <Link href="/contact">Request AI Audit</Link>
                 </Button>
-                <Button
+                <TalkToAIButton
                   size="lg"
                   variant="outline"
                   className="h-14 px-10 text-lg font-bold border-background/20 hover:bg-background/10 w-full sm:w-auto text-background bg-transparent"
-                  asChild
                 >
-                  <Link href="/contact">
-                    Talk to Us <Phone className="ml-2 w-5 h-5" />
-                  </Link>
-                </Button>
+                  Talk to Us <Phone className="ml-2 w-5 h-5" />
+                </TalkToAIButton>
               </div>
             </div>
           </div>

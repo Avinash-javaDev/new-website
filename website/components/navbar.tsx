@@ -2,6 +2,9 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Bot, ChevronDown } from "lucide-react"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { AIChatWidget } from "@/components/ai-chat-widget"
+import { MobileNav } from "@/components/mobile-nav"
+import { TalkToAIButton } from "@/components/talk-to-ai-button"
 
 const solutions = [
   { name: "AI CRM", href: "/solutions/ai-crm" },
@@ -35,7 +38,7 @@ export function Navbar() {
             About Us
           </Link>
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors outline-none">
               Solutions <ChevronDown className="w-4 h-4" />
             </DropdownMenuTrigger>
@@ -50,7 +53,7 @@ export function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <DropdownMenu>
+          <DropdownMenu modal={false}>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors outline-none">
               Industries <ChevronDown className="w-4 h-4" />
             </DropdownMenuTrigger>
@@ -77,11 +80,13 @@ export function Navbar() {
           <Button size="sm" variant="outline" className="hidden sm:flex bg-transparent" asChild>
             <Link href="/contact">Submit Inquiries</Link>
           </Button>
-          <Button size="sm" className="hidden sm:flex">
+          <TalkToAIButton size="sm" className="hidden sm:flex">
             Talk to AI
-          </Button>
+          </TalkToAIButton>
+          <MobileNav />
         </div>
       </div>
+      <AIChatWidget />
     </header>
   )
 }

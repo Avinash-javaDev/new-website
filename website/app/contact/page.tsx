@@ -9,12 +9,31 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
 import { Mail, Phone, MapPin, Send, MessageSquare, Bot, CheckCircle2 } from "lucide-react"
+import { contactConfig } from "@/config/contact"
+import { TalkToAIButton } from "@/components/talk-to-ai-button"
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [err, setErr] = useState<Record<string, string>>({})
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
+    const name = (form.querySelector("[name=name]") as HTMLInputElement)?.value?.trim()
+    const company = (form.querySelector("[name=company]") as HTMLInputElement)?.value?.trim()
+    const email = (form.querySelector("[name=email]") as HTMLInputElement)?.value?.trim()
+    const phone = (form.querySelector("[name=phone]") as HTMLInputElement)?.value?.trim()
+    const req = (form.querySelector("[name=requirement]") as HTMLTextAreaElement)?.value?.trim()
+    const next: Record<string, string> = {}
+    if (!name) next.name = "Required"
+    if (!company) next.company = "Required"
+    if (!email) next.email = "Required"
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Invalid email"
+    if (!phone) next.phone = "Required"
+    else if (!/^(\+91[\s-]?)?[6-9]\d{9}$/.test(phone.replace(/\s/g, ""))) next.phone = "Enter valid Indian number"
+    if (!req) next.requirement = "Required"
+    setErr(next)
+    if (Object.keys(next).length) return
     setSubmitted(true)
   }
 
@@ -49,7 +68,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4 className="font-bold text-lg">Email Us</h4>
-                      <p className="text-muted-foreground">contact@saksham.ai</p>
+                      <p className="text-muted-foreground">{contactConfig.email}</p>
                       <p className="text-xs text-primary mt-1">Average response time: 2 hours</p>
                     </div>
                   </div>
@@ -59,8 +78,8 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4 className="font-bold text-lg">Call Us</h4>
-                      <p className="text-muted-foreground">+91 999 999 9999</p>
-                      <p className="text-xs text-primary mt-1">Mon-Fri, 9am - 6pm IST</p>
+                      <p className="text-muted-foreground">{contactConfig.phone}</p>
+                      <p className="text-xs text-primary mt-1">{contactConfig.hours}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -69,7 +88,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h4 className="font-bold text-lg">Visit Us</h4>
-                      <p className="text-muted-foreground">Level 4, Tech Innovation Hub, Bhayander India</p>
+                      <p className="text-muted-foreground">{contactConfig.address}</p>
                     </div>
                   </div>
                 </div>
@@ -84,9 +103,9 @@ export default function ContactPage() {
                   Want instant answers about our pricing or integration capabilities? Our AI Assistant is available
                   24/7.
                 </p>
-                <Button variant="outline" className="w-full bg-transparent border-primary/20 hover:bg-primary/10">
+                <TalkToAIButton variant="outline" className="w-full bg-transparent border-primary/20 hover:bg-primary/10">
                   <MessageSquare className="mr-2 w-4 h-4" /> Start AI Chat
-                </Button>
+                </TalkToAIButton>
               </div>
             </div>
 
@@ -117,30 +136,31 @@ export default function ContactPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className="text-sm font-medium">Name</label>
-                        <Input placeholder="John Doe" required />
+                        <Input name="name" placeholder="John Doe" className={err.name ? "border-destructive" : ""} />
+                        {err.name && <p className="text-xs text-destructive">{err.name}</p>}
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-medium">Company</label>
-                        <Input placeholder="Acme Inc." required />
+                        <Input name="company" placeholder="Acme Inc." className={err.company ? "border-destructive" : ""} />
+                        {err.company && <p className="text-xs text-destructive">{err.company}</p>}
                       </div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <label className="text-sm font-medium">Email</label>
-                        <Input type="email" placeholder="john@company.com" required />
+                        <Input name="email" type="email" placeholder="john@company.com" className={err.email ? "border-destructive" : ""} />
+                        {err.email && <p className="text-xs text-destructive">{err.email}</p>}
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-medium">Phone</label>
-                        <Input type="tel" placeholder="+91 00000 00000" required />
+                        <Input name="phone" type="tel" placeholder="+91 00000 00000" className={err.phone ? "border-destructive" : ""} />
+                        {err.phone && <p className="text-xs text-destructive">{err.phone}</p>}
                       </div>
                     </div>
                     <div className="space-y-2">
                       <label className="text-sm font-medium">Requirement</label>
-                      <Textarea
-                        placeholder="Tell us about your business processes and where you'd like to implement AI..."
-                        className="min-h-[120px]"
-                        required
-                      />
+                      <Textarea name="requirement" placeholder="Tell us about your business processes and where you'd like to implement AI..." className={`min-h-[120px] ${err.requirement ? "border-destructive" : ""}`} />
+                      {err.requirement && <p className="text-xs text-destructive">{err.requirement}</p>}
                     </div>
                     <Button type="submit" className="w-full h-12 text-lg font-bold group">
                       Submit & Talk to AI{" "}

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Bot, Mail, Phone, MapPin } from "lucide-react"
+import { contactConfig } from "@/config/contact"
 
 export function Footer() {
   return (
@@ -80,22 +81,22 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-primary" />
-                <span>contact@saksham.ai</span>
+                <span>{contactConfig.email}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-primary" />
-                <span>+91 999 999 9999</span>
+                <span>{contactConfig.phone}</span>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-primary shrink-0" />
-                <span>Tech Hub, Bhayander, India</span>
+                <span>{contactConfig.address}</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© 2025 Saksham AI Solutions. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Saksham AI Solutions. All rights reserved.</p>
           <p>Built for the future of Indian SMEs.</p>
         </div>
       </div>
