@@ -75,3 +75,35 @@ export const industryData = {
       "Reduce customer churn and improve first-contact resolution with intelligent automation.",
   },
 } as const
+
+// Simplified industries for home page
+export const industries = [
+  {
+    title: "Healthcare",
+    gradient: "from-blue-400 to-blue-600",
+    href: "/industries/healthcare",
+    description: "Improve patient care, streamline operations, and enhance diagnostics with AI-driven health tech solutions.",
+    image: "/images/industries/healthcare.jpg"  // use your provided image here
+  },
+  {
+    title: "Manufacturing",
+    gradient: "from-cyan-400 to-cyan-700",
+    href: "/industries/manufacturing",
+    description: "Optimize production, predict maintenance needs, and improve quality control with AI and IoT integration.",
+    image: "/images/industries/manufacturing.jpg"
+  },
+  {
+    title: "Professional Services",
+    gradient: "from-gray-300 to-gray-600",
+    href: "/industries/professional-services",
+    description: "Enhance service delivery, improve client engagement, and automate administrative tasks with intelligent solutions.",
+    image: "/images/industries/professional-services.jpg"
+  },
+  {
+    title: "Retail",
+    gradient: "from-amber-400 to-amber-700",
+    href: "/industries/retail",
+    description: "Personalize customer experience, optimize inventory, and boost sales with AI-powered retail technology.",
+    image: "/images/industries/retail.jpg"
+  }
+]

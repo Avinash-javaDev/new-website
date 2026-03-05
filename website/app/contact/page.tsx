@@ -2,40 +2,13 @@
 
 import type React from "react"
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Badge } from "@/components/ui/badge"
-import { Mail, Phone, MapPin, Send, MessageSquare, Bot, CheckCircle2 } from "lucide-react"
+import { Mail, Phone, MapPin, MessageSquare, Bot } from "lucide-react"
 import { contactConfig } from "@/config/contact"
 import { TalkToAIButton } from "@/components/talk-to-ai-button"
+import ContactForm from "@/components/form/ContactForm"
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false)
-  const [err, setErr] = useState<Record<string, string>>({})
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const form = e.currentTarget
-    const name = (form.querySelector("[name=name]") as HTMLInputElement)?.value?.trim()
-    const company = (form.querySelector("[name=company]") as HTMLInputElement)?.value?.trim()
-    const email = (form.querySelector("[name=email]") as HTMLInputElement)?.value?.trim()
-    const phone = (form.querySelector("[name=phone]") as HTMLInputElement)?.value?.trim()
-    const req = (form.querySelector("[name=requirement]") as HTMLTextAreaElement)?.value?.trim()
-    const next: Record<string, string> = {}
-    if (!name) next.name = "Required"
-    if (!company) next.company = "Required"
-    if (!email) next.email = "Required"
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) next.email = "Invalid email"
-    if (!phone) next.phone = "Required"
-    else if (!/^(\+91[\s-]?)?[6-9]\d{9}$/.test(phone.replace(/\s/g, ""))) next.phone = "Enter valid Indian number"
-    if (!req) next.requirement = "Required"
-    setErr(next)
-    if (Object.keys(next).length) return
-    setSubmitted(true)
-  }
 
   return (
     <div className="flex flex-col min-h-screen pt-16">
@@ -109,70 +82,99 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Contact Form */}
-            <Card className="bg-card border-white/5 shadow-2xl overflow-hidden">
-              <CardHeader className="bg-muted/50 border-b border-white/5 p-8">
-                <CardTitle className="text-2xl font-bold italic">Submit your Inquiries</CardTitle>
-                <CardDescription>
-                  Tell us about your business challenges and we'll get back to you with a tailored AI approach.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="p-8">
-                {submitted ? (
-                  <div className="text-center py-12">
-                    <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 animate-bounce">
-                      <CheckCircle2 className="w-10 h-10" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-2">Thank You!</h3>
-                    <p className="text-muted-foreground mb-8">
-                      Your inquiry has been received. One of our AI experts will reach out shortly.
-                    </p>
-                    <Button variant="outline" onClick={() => setSubmitted(false)}>
-                      Send another inquiry
-                    </Button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Name</label>
-                        <Input name="name" placeholder="John Doe" className={err.name ? "border-destructive" : ""} />
-                        {err.name && <p className="text-xs text-destructive">{err.name}</p>}
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Company</label>
-                        <Input name="company" placeholder="Acme Inc." className={err.company ? "border-destructive" : ""} />
-                        {err.company && <p className="text-xs text-destructive">{err.company}</p>}
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Email</label>
-                        <Input name="email" type="email" placeholder="john@company.com" className={err.email ? "border-destructive" : ""} />
-                        {err.email && <p className="text-xs text-destructive">{err.email}</p>}
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Phone</label>
-                        <Input name="phone" type="tel" placeholder="+91 00000 00000" className={err.phone ? "border-destructive" : ""} />
-                        {err.phone && <p className="text-xs text-destructive">{err.phone}</p>}
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium">Requirement</label>
-                      <Textarea name="requirement" placeholder="Tell us about your business processes and where you'd like to implement AI..." className={`min-h-[120px] ${err.requirement ? "border-destructive" : ""}`} />
-                      {err.requirement && <p className="text-xs text-destructive">{err.requirement}</p>}
-                    </div>
-                    <Button type="submit" className="w-full h-12 text-lg font-bold group">
-                      Submit & Talk to AI{" "}
-                      <Send className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </form>
-                )}
-              </CardContent>
-            </Card>
+            {/* Multi-Step Form */}
+            <ContactForm />
+
           </div>
         </div>
       </section>
+
+      <style jsx>{`
+        .field-container {
+          margin-bottom: 18px;
+        }
+
+        .field-container label {
+          display: block;
+          font-weight: 600;
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+
+        .buttons {
+          display: flex;
+          gap: 12px;
+          justify-content: space-between;
+          margin-top: 24px;
+        }
+
+        .btn {
+          padding: 12px 24px;
+          font-size: 15px;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all 0.2s;
+          font-weight: 600;
+        }
+
+       .buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.btn {
+  padding: 12px 24px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.btn.next,
+.btn.submit-btn {
+  background: #6366f1;
+  color: white;
+}
+
+.btn.next:hover,
+.btn.submit-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+}
+
+.btn.prev {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.btn.prev:hover {
+  background: #e5e7eb;
+}
+
+        .btn.next:hover {
+          background: #4f46e5;
+          transform: translateY(-2px);
+        }
+
+        .btn.prev {
+          background: #f3f4f6;
+          color: #374151;
+        }
+
+        .btn.prev:hover {
+          background: #e5e7eb;
+        }
+
+        .btn:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      `}</style>
     </div>
   )
 }

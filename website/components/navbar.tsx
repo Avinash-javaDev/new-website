@@ -71,6 +71,9 @@ export function Navbar() {
           <Link href="/resources" className="hover:text-primary transition-colors">
             Resources
           </Link>
+          <Link href="/dashboard" className="hover:text-primary transition-colors">
+            Dashboard
+          </Link>
           <Link href="/contact" className="hover:text-primary transition-colors">
             Contact Us
           </Link>
@@ -80,13 +83,15 @@ export function Navbar() {
           <Button size="sm" variant="outline" className="hidden sm:flex bg-transparent" asChild>
             <Link href="/contact">Submit Inquiries</Link>
           </Button>
+          <Button size="sm" variant="default" className="hidden sm:flex" asChild>
+            <Link href="/login">Login</Link>
+          </Button>
           <TalkToAIButton size="sm" className="hidden sm:flex">
             Talk to AI
           </TalkToAIButton>
           <MobileNav />
         </div>
       </div>
-      <AIChatWidget />
     </header>
   )
 }

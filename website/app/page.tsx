@@ -1,20 +1,19 @@
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { TalkToAIButton } from "@/components/talk-to-ai-button"
-import {
-  ArrowRight,
-  MessageSquare,
-  Phone,
-  Zap,
-  Bot,
-  Workflow,
-  Lightbulb,
-  ShieldCheck,
-  TrendingUp,
-  Clock,
-} from "lucide-react"
+import Image from "next/image"
+import { ArrowRight } from "lucide-react"
+import { ServiceCard } from "@/components/home/ServiceCard"
+import { DemoCard } from "@/components/home/DemoCard"
+import { IndustryCard } from "@/components/home/IndustryCard"
+import { FeatureCard } from "@/components/home/FeatureCard"
+import { TestimonialCard } from "@/components/home/TestimonialCard"
+import { services } from "@/data/services"
+import { demoCards } from "@/data/demos"
+import { industries } from "@/data/industries"
+import { features } from "@/data/features"
+import { testimonials } from "@/data/testimonials"
 
 export default function Home() {
   return (
@@ -22,12 +21,23 @@ export default function Home() {
       <main className="flex-grow pt-16">
         {/* Hero Section */}
         <section className="relative overflow-hidden py-24 md:py-32">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <Image
+              src="/images/hero-bg.jpg"
+              alt="Background"
+              fill
+              className="object-cover opacity-20"
+              priority
+            />
+          </div>
+
           {/* Background decoration */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-20 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full opacity-20 pointer-events-none z-0">
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,var(--color-primary)_0%,transparent_70%)]" />
           </div>
 
-          <div className="container relative mx-auto px-4 text-center">
+          <div className="container relative mx-auto px-4 text-center z-10">
             <Badge variant="outline" className="mb-6 px-4 py-1 border-green-500/30 bg-green-500/10 text-green-600 dark:text-green-400">
               <span className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
@@ -73,175 +83,227 @@ export default function Home() {
           </div>
         </section>
 
-        {/* What We Do Section */}
-        <section className="py-20 bg-muted/30">
+        {/* AI Services Overview Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-3xl font-bold mb-4 italic text-primary">What We Do</h2>
-              <p className="text-muted-foreground text-lg leading-relaxed">
-                Saksham AI is an India-focused Artificial Intelligence company helping SMEs leverage AI to improve
-                efficiency, customer experience, and growth.
-              </p>
+              <h2 className="text-4xl font-bold mb-4 text-white"> AI Services Overview</h2>
+              <p className="text-lg text-gray-400">Comprehensive solutions to accelerate your AI journey from assessment to execution</p>
             </div>
 
-            <div id="solutions" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                {
-                  title: "AI CRM & Sales Automation",
-                  desc: "AI-powered lead qualification, chat & voice agents, smart routing, proposal generation.",
-                  icon: <Zap className="w-6 h-6" />,
-                  link: "/solutions/ai-crm",
-                },
-                {
-                  title: "AI Voice & Chat Agents",
-                  desc: "24x7 AI assistants for customer engagement, lead qualification, and support.",
-                  icon: <MessageSquare className="w-6 h-6" />,
-                  link: "/solutions/voice-chat-agents",
-                },
-                {
-                  title: "AI Automation & Workflows",
-                  desc: "Automation of repetitive processes using AI and intelligent workflows.",
-                  icon: <Workflow className="w-6 h-6" />,
-                  link: "/solutions/automation-workflows",
-                },
-                {
-                  title: "AI Consulting & Training",
-                  desc: "AI readiness assessment, roadmap, implementation, and hands-on training.",
-                  icon: <Lightbulb className="w-6 h-6" />,
-                  link: "/solutions/consulting-training",
-                },
-                {
-                  title: "AI Audit",
-                  desc: "A structured assessment of current processes, data readiness, systems, and AI opportunities.",
-                  icon: <ShieldCheck className="w-6 h-6" />,
-                  link: "/solutions/ai-audit",
-                },
-              ].map((solution, idx) => (
-                <Link key={idx} href={solution.link} className="group">
-                  <Card className="h-full bg-card border-white/5 hover:border-primary/50 transition-all duration-300">
-                    <CardHeader>
-                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-background transition-colors duration-300 text-primary">
-                        {solution.icon}
-                      </div>
-                      <CardTitle className="text-xl">{solution.title}</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-muted-foreground leading-relaxed">{solution.desc}</p>
-                    </CardContent>
-                  </Card>
-                </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {services.map((service) => (
+                <ServiceCard key={service.title} {...service} />
               ))}
             </div>
           </div>
         </section>
 
-        {/* Why Saksham AI Section */}
-        <section id="why-us" className="py-24 overflow-hidden">
+        {/* AI Automation Demo Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
-            <div className="flex flex-col lg:flex-row items-center gap-16">
-              <div className="lg:w-1/2">
-                <Badge variant="outline" className="mb-4 text-primary border-primary/20 bg-primary/5">
-                  The Saksham AI Edge
-                </Badge>
-                <h2 className="text-3xl md:text-5xl font-bold mb-8 tracking-tight">
-                  Why <span className="text-primary italic">Saksham AI</span>?
-                </h2>
+            <div className="max-w-3xl mx-auto text-center mb-16">
+              <h2 className="text-4xl font-bold mb-4 text-white">Featured AI Solutions</h2>
+              <p className="text-lg text-gray-400">Explore our flagship AI products and automation capabilities</p>
+            </div>
 
-                <div className="space-y-6">
-                  {[
-                    {
-                      title: "Built for SME challenges",
-                      desc: "Solutions tailored for small and medium-sized businesses with specific budget and scale needs.",
-                      icon: <TrendingUp className="w-5 h-5 text-primary" />,
-                    },
-                    {
-                      title: "Faster lead response",
-                      desc: "Instant AI engagement ensures you never lose a lead due to delayed human response.",
-                      icon: <Clock className="w-5 h-5 text-primary" />,
-                    },
-                    {
-                      title: "Affordable & scalable",
-                      desc: "Cost-effective AI implementations that grow alongside your business success.",
-                      icon: <Zap className="w-5 h-5 text-primary" />,
-                    },
-                    {
-                      title: "Local business understanding",
-                      desc: "India-focused expertise that understands local market dynamics and SME operations.",
-                      icon: <ShieldCheck className="w-5 h-5 text-primary" />,
-                    },
-                  ].map((item, idx) => (
-                    <div key={idx} className="flex gap-4 group">
-                      <div className="mt-1 p-2 rounded-full bg-primary/10 group-hover:bg-primary group-hover:text-background transition-colors duration-300">
-                        {item.icon}
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-lg">{item.title}</h4>
-                        <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {demoCards.map((card) => (
+                <DemoCard key={card.title} {...card} />
+              ))}
+            </div>
+          </div>
+        </section>
+        
 
-              <div className="lg:w-1/2 relative">
-                <div className="relative z-10 rounded-2xl border border-white/10 bg-card/50 backdrop-blur-xl overflow-hidden shadow-2xl">
-                  <div className="p-1 border-b border-white/5 bg-muted/50 flex items-center gap-1.5 px-4 h-10">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/50" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/50" />
-                  </div>
-                  <div className="p-12 aspect-square md:aspect-video bg-background/20 flex flex-col justify-center items-center text-center">
-                    <div className="relative">
-                      <Bot className="w-20 h-20 text-primary mb-6 animate-pulse" />
-                      <div className="absolute -top-4 -right-4 w-8 h-8 bg-primary rounded-full flex items-center justify-center animate-bounce">
-                        <Zap className="w-4 h-4 text-background" />
-                      </div>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3 tracking-tight">AI ROI Dashboard</h3>
-                    <p className="text-muted-foreground max-w-sm leading-relaxed">
-                      Visualize efficiency gains and growth metrics in real-time with our custom AI integration panels.
-                    </p>
-                    <Button variant="link" className="mt-4 text-primary group">
-                      Learn how it works{" "}
-                      <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </div>
-                </div>
-                {/* Decorative background blurs */}
-                <div className="absolute -top-20 -right-20 w-80 h-80 bg-primary/20 blur-[100px] rounded-full animate-pulse" />
-                <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-500/10 blur-[100px] rounded-full" />
+      
+ {/* Industry Use Cases Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+          <div className="container mx-auto px-4">
+            <div className="max-w-7xl mx-auto">
+              {/* Header */}
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-center">Industry Use Cases</h2>
+              <p className="text-lg text-gray-400 text-center mb-16 max-w-3xl mx-auto">Sector-specific AI strategies tailored for your industry's unique challenges and opportunities</p>
+              
+              {/* Grid of industries */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {industries.map((industry) => (
+                  <IndustryCard key={industry.title} {...industry} />
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Final CTA Section */}
-        <section className="py-24 border-t border-white/5 bg-gradient-to-b from-transparent to-muted/20">
+
+
+
+        {/* Why Saksham AI Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
-            <div className="bg-primary/90 backdrop-blur-sm rounded-3xl p-12 text-center text-background relative overflow-hidden shadow-2xl border border-white/10">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.3)_0%,transparent_70%)] pointer-events-none" />
-              <h2 className="text-3xl md:text-6xl font-extrabold mb-6 relative z-10 tracking-tight">
-                Ready to AI-Empower your Business?
-              </h2>
-              <p className="text-lg md:text-xl mb-10 opacity-90 max-w-2xl mx-auto relative z-10 font-medium">
-                Join the SME revolution in India. Practical, scalable, and ROI-driven AI implementation starts here.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="h-14 px-10 text-lg font-bold w-full sm:w-auto hover:scale-105 transition-transform"
-                  asChild
+            <div className="max-w-7xl mx-auto">
+              {/* Header */}
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-center">Why Saksham AI (Experience + AI focus)​</h2>
+              <p className="text-lg text-gray-400 text-center mb-16 max-w-3xl mx-auto">Deep expertise, proven delivery, and genuine commitment to your AI success</p>
+              
+              {/* Grid of features */}
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+                {features.map((feature) => (
+                  <FeatureCard key={feature.title} {...feature} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Promotions Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+          <div className="container mx-auto px-4">
+            <div className="max-w-7xl mx-auto">
+              {/* Header */}
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 text-center">Limited-Time Offers</h2>
+              <p className="text-lg text-gray-400 text-center mb-16 max-w-3xl mx-auto">Special promotions to help you accelerate your AI transformation journey</p>
+              
+              {/* Grid of 3 promotion cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                {/* Promotion 1 */}
+                <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 relative overflow-hidden group">
+                  {/* <div className="absolute top-0 right-0 bg-yellow-400 text-blue-900 px-4 py-2 rounded-bl-lg font-bold text-sm">SAVE 25%</div> */}
+                  <div className="relative z-10">
+                    <h3 className="text-2xl font-bold text-white mb-4">Free AI Audit + Consulting</h3>
+                    <p className="text-blue-100 mb-6">Get a comprehensive AI readiness assessment with an initial consulting session included when you book an enterprise package.</p>
+                    <Link href="/contact" className="inline-block bg-white text-blue-600 font-semibold px-6 py-2 rounded-lg hover:bg-blue-50 transition-colors">
+                      Claim Offer
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Promotion 2 */}
+                <div className="bg-gradient-to-br from-purple-600 to-purple-800 rounded-2xl p-8 relative overflow-hidden group">
+                  {/* <div className="absolute top-0 right-0 bg-yellow-400 text-purple-900 px-4 py-2 rounded-bl-lg font-bold text-sm">NEW</div> */}
+                  <div className="relative z-10">
+                    <h3 className="text-2xl font-bold text-white mb-4">Free AI Workshop</h3>
+                    <p className="text-purple-100 mb-6">Complimentary workshop on AI fundamentals, industry applications, and strategy combined with any training package purchase.</p>
+                    <Link href="/contact" className="inline-block bg-white text-purple-600 font-semibold px-6 py-2 rounded-lg hover:bg-purple-50 transition-colors">
+                      Claim Offer
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Promotion 3 */}
+                <div className="bg-gradient-to-br from-green-600 to-green-800 rounded-2xl p-8 relative overflow-hidden group">
+                  {/* <div className="absolute top-0 right-0 bg-yellow-400 text-green-900 px-4 py-2 rounded-bl-lg font-bold text-sm">BETA</div> */}
+                  <div className="relative z-10">
+                    <h3 className="text-2xl font-bold text-white mb-4">Assisted AI Pilot Program</h3>
+                    <p className="text-green-100 mb-6">Launch your AI solution with expert guidance on a 30-day pilot program. Pay only for implementation with strategy included.</p>
+                    <Link href="/contact" className="inline-block bg-white text-green-600 font-semibold px-6 py-2 rounded-lg hover:bg-green-50 transition-colors">
+                      Claim Offer
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* View All Offers Button - centered */}
+              <div className="flex items-center justify-center">
+                <Link
+                  href="/offers"
+                  className="inline-block bg-blue-500 hover:bg-blue-600 text-white font-semibold px-8 py-3 rounded-full text-lg transition-colors duration-300"
                 >
-                  <Link href="/contact">Request AI Audit</Link>
-                </Button>
-                <TalkToAIButton
-                  size="lg"
-                  variant="outline"
-                  className="h-14 px-10 text-lg font-bold border-background/20 hover:bg-background/10 w-full sm:w-auto text-background bg-transparent"
-                >
-                  Talk to Us <Phone className="ml-2 w-5 h-5" />
-                </TalkToAIButton>
+                  View All Offers
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* What We Do Section */}
+        <section className="py-20 bg-gradient-to-b from-gray-900 to-[#0A0A0A]">
+          <div className="container mx-auto px-4">
+            <div className="max-w-5xl mx-auto">
+              {/* Header */}
+              <h2 className="text-4xl font-bold text-white mb-4">What we Do :- ​</h2>
+              <p className="text-lg text-gray-400 mb-12">A structured approach to delivering real business value through AI</p>
+              
+              {/* List of items with checkmarks */}
+              <div className="space-y-6">
+                {/* Item 1 */}
+                <div className="bg-[#1A1A1A] rounded-lg p-6 border border-[#2A2A2A] hover:border-blue-500/50 transition-all duration-300 flex items-start gap-4">
+                  <div className="text-green-400 text-2xl flex-shrink-0 mt-1">✓</div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">We help businesses move from AI curiosity to AI execution.​</h3>
+                  </div>
+                </div>
+
+                {/* Item 2 */}
+                <div className="bg-[#1A1A1A] rounded-lg p-6 border border-[#2A2A2A] hover:border-blue-500/50 transition-all duration-300 flex items-start gap-4">
+                  <div className="text-green-400 text-2xl flex-shrink-0 mt-1">✓</div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">Identify high-impact AI opportunities​</h3>
+                  </div>
+                </div>
+
+                {/* Item 3 */}
+                <div className="bg-[#1A1A1A] rounded-lg p-6 border border-[#2A2A2A] hover:border-blue-500/50 transition-all duration-300 flex items-start gap-4">
+                  <div className="text-green-400 text-2xl flex-shrink-0 mt-1">✓</div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">Build and Deploy AI Solutions</h3>
+                  </div>
+                </div>
+
+                {/* Item 4 */}
+                <div className="bg-[#1A1A1A] rounded-lg p-6 border border-[#2A2A2A] hover:border-blue-500/50 transition-all duration-300 flex items-start gap-4">
+                  <div className="text-green-400 text-2xl flex-shrink-0 mt-1">✓</div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white mb-2">Operate and Scale AI Systems Responsibly</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+          <div className="container mx-auto px-4">
+            <div className="max-w-7xl mx-auto">
+              {/* Header */}
+              <h2 className="text-4xl font-bold text-white mb-4 text-center">Testimonials (retain existing credibility)​</h2>
+              <p className="text-lg text-gray-400 text-center mb-16 max-w-3xl mx-auto">Real feedback from businesses we've helped transform with AI</p>
+              
+              {/* Grid of testimonials */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {testimonials.map((testimonial, idx) => (
+                  <TestimonialCard key={idx} {...testimonial} />
+                ))}
+              </div>
+            </div>  
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+          <div className="container mx-auto px-4">
+            <div className="max-w-5xl mx-auto">
+              <div className="bg-white rounded-3xl p-12 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-lg">
+                <div>
+                  <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    Ready to Transform Your Business with AI?
+                  </h2>
+                  <p className="text-gray-600 text-lg mb-6">
+                    Connect with our AI experts for a free consultation and discover how you can accelerate your digital transformation.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Link
+                      href="/contact"
+                      className="inline-block bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors text-center"
+                    >
+                      Schedule Consultation
+                    </Link>
+                    <TalkToAIButton className="flex-shrink-0">
+                      Chat with AI Assistant
+                    </TalkToAIButton>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

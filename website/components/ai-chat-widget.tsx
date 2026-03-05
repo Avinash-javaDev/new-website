@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardHeader, CardContent, CardFooter } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -33,7 +33,7 @@ export function AIChatWidget() {
     setSessionId(`session_${Date.now()}_${Math.random().toString(36).slice(2)}`)
   }, [])
 
-const handleSend = async () => {
+const handleSend = useCallback(async () => {
   if (!input.trim() || isLoading) return
 
   const userMessage = input
@@ -41,6 +41,9 @@ const handleSend = async () => {
   setMessages((prev) => [...prev, { role: "user", content: userMessage }])
   setInput("")
   setIsLoading(true)
+
+  const controller = new AbortController()
+  const timeoutId = setTimeout(() => controller.abort(), 10000) // 10 second timeout
 
   try {
     const params = new URLSearchParams({
@@ -53,8 +56,11 @@ const handleSend = async () => {
       `http://127.0.0.1:8000/rag/chat?${params.toString()}`,
       {
         method: "POST",
+        signal: controller.signal,
       }
     )
+
+    clearTimeout(timeoutId)
 
     if (!response.ok) {
       throw new Error("API error")
@@ -74,17 +80,28 @@ const handleSend = async () => {
       setSessionId(data.session_id)
     }
   } catch (error) {
-    setMessages((prev) => [
-      ...prev,
-      {
-        role: "assistant",
-        content: "⚠️ Backend error (422 / connection issue).",
-      },
-    ])
+    clearTimeout(timeoutId)
+    if (error.name === 'AbortError') {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "⚠️ Request timed out. Please try again.",
+        },
+      ])
+    } else {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: "⚠️ Backend error (422 / connection issue).",
+        },
+      ])
+    }
   } finally {
     setIsLoading(false)
   }
-}
+}, [input, isLoading, sessionId])
 
 
   return (

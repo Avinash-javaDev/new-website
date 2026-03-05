@@ -8,6 +8,7 @@ import { Bot, Menu, X } from "lucide-react"
 const navLinks = [
   { name: "About Us", href: "/about" },
   { name: "Resources", href: "/resources" },
+  { name: "Dashboard", href: "/dashboard" },
   { name: "Contact Us", href: "/contact" },
 ]
 

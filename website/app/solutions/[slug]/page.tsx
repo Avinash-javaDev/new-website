@@ -18,7 +18,7 @@ type Solution = {
 
 const solutions: Record<SolutionKey, Solution> = {
   "ai-crm": {
-    title: "AI CRM & Sales Automation",
+    title: "AI Audit",
     shortTag: "For founders and sales teams who are tired of juggling spreadsheets, missed follow‑ups, and cold leads.",
     plainIntro:
       "Instead of manually tracking every enquiry in Excel or on WhatsApp, AI CRM quietly keeps an eye on your leads in the background. It remembers who came from where, nudges you when it is time to respond, and keeps a clean history of every conversation.",
@@ -84,7 +84,7 @@ const solutions: Record<SolutionKey, Solution> = {
     ],
   },
   "consulting-training": {
-    title: "AI Consulting & Training",
+    title: "AI Consulting & Automation",
     shortTag: "For business owners who know AI is important but are unsure where to start.",
     plainIntro:
       "Consulting and training is a guided conversation, not a sales pitch. We sit with you, understand how your business actually runs today, and shortlist a few places where AI can make a visible difference.",
