@@ -51,7 +51,7 @@ export function Footer() {
                 className="bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-sm w-full focus:outline-none focus:border-blue-500"
               />
 
-              <button className="bg-white text-black font-semibold px-6 py-3 rounded-lg hover:bg-gray-200 transition-colors">
+              <button className="bg-card text-card-foreground font-semibold px-6 py-3 rounded-lg hover:bg-muted transition-colors">
                 Submit
               </button>
             </div>

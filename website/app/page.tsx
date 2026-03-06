@@ -18,18 +18,19 @@ import { testimonials } from "@/data/testimonials"
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <main className="flex-grow pt-16">
+      <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative overflow-hidden py-24 md:py-32">
+       <section className="relative overflow-hidden py-32 md:py-40">
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/hero-bg.jpg"
+              src="/images/industries/Background.jpg"
               alt="Background"
               fill
-              className="object-cover opacity-20"
+              className="object-cover"
               priority
             />
+            {/* <div className="absolute inset-0 bg-black/50"></div> */}
           </div>
 
           {/* Background decoration */}
@@ -48,43 +49,45 @@ export default function Home() {
               </span>
             </Badge>
 
-            <h1 className="text-4xl md:text-7xl font-bold tracking-tight mb-6 text-balance max-w-4xl mx-auto">
-              Practical AI Solutions <br className="hidden md:block" /> Built for{" "}
-              <span className="text-primary">SMEs</span>
+            <h1 className="text-4xl md:text-7xl font-bold tracking-tight mb-6 text-white text-balance max-w-4xl mx-auto">
+              Practical AI Solutions 
+              for Growing Businesses​ 
+{/* <br className="hidden md:block" /> Built for{" "}
+              <span className="text-primary">SMEs</span> */}
             </h1>
 
-            <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed text-pretty">
-              We help small and mid-sized businesses adopt AI across sales, customer engagement, automation, and
-              operations.
+            <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed text-pretty">
+             Saksham AI helps SMEs adopt, implement, and scale AI through consulting, automation, training, and AI-powered platforms that deliver real business impact.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <TalkToAIButton size="lg" className="h-12 px-8 font-semibold w-full sm:w-auto">
+              {/* <TalkToAIButton size="lg" className="h-12 px-8 font-semibold w-full sm:w-auto">
                 Talk to Our AI Assistant
-              </TalkToAIButton>
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-12 px-8 font-semibold w-full sm:w-auto bg-transparent"
-                asChild
-              >
-                <Link href="/contact">Request AI Consultation</Link>
-              </Button>
+              </TalkToAIButton> */}
+            <Button
+  size="lg"
+  className="h-12 px-8 font-semibold rounded-full bg-white text-black hover:bg-gray-200 transition-all duration-300 shadow-lg"
+  asChild
+>
+  <Link href="/contact">Get Started</Link>
+</Button>
             </div>
 
             <div className="mt-8">
-              <Link
+              {/* <Link
                 href="/contact"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center justify-center gap-1 mx-auto"
+
               >
-                Submit your Inquiries <ArrowRight className="w-3 h-3" />
-              </Link>
+                Get Start <ArrowRight className="w-3 h-3" />
+              </Link> */}
+              
             </div>
           </div>
         </section>
 
         {/* AI Services Overview Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+       <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 text-white"> AI Services Overview</h2>
@@ -100,7 +103,7 @@ export default function Home() {
         </section>
 
         {/* AI Automation Demo Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+        <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 text-white">Featured AI Solutions</h2>
@@ -118,7 +121,7 @@ export default function Home() {
 
       
  {/* Industry Use Cases Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+       <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
               {/* Header */}
@@ -139,7 +142,7 @@ export default function Home() {
 
 
         {/* Why Saksham AI Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+        <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
               {/* Header */}
@@ -157,7 +160,7 @@ export default function Home() {
         </section>
 
         {/* Promotions Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+       <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
               {/* Header */}
@@ -172,7 +175,7 @@ export default function Home() {
                   <div className="relative z-10">
                     <h3 className="text-2xl font-bold text-white mb-4">Free AI Audit + Consulting</h3>
                     <p className="text-blue-100 mb-6">Get a comprehensive AI readiness assessment with an initial consulting session included when you book an enterprise package.</p>
-                    <Link href="/contact" className="inline-block bg-white text-blue-600 font-semibold px-6 py-2 rounded-lg hover:bg-blue-50 transition-colors">
+                    <Link href="/contact" className="inline-block bg-card text-primary font-semibold px-6 py-2 rounded-lg hover:bg-muted transition-colors">
                       Claim Offer
                     </Link>
                   </div>
@@ -184,7 +187,7 @@ export default function Home() {
                   <div className="relative z-10">
                     <h3 className="text-2xl font-bold text-white mb-4">Free AI Workshop</h3>
                     <p className="text-purple-100 mb-6">Complimentary workshop on AI fundamentals, industry applications, and strategy combined with any training package purchase.</p>
-                    <Link href="/contact" className="inline-block bg-white text-purple-600 font-semibold px-6 py-2 rounded-lg hover:bg-purple-50 transition-colors">
+                    <Link href="/contact" className="inline-block bg-card text-primary font-semibold px-6 py-2 rounded-lg hover:bg-muted transition-colors">
                       Claim Offer
                     </Link>
                   </div>
@@ -196,7 +199,7 @@ export default function Home() {
                   <div className="relative z-10">
                     <h3 className="text-2xl font-bold text-white mb-4">Assisted AI Pilot Program</h3>
                     <p className="text-green-100 mb-6">Launch your AI solution with expert guidance on a 30-day pilot program. Pay only for implementation with strategy included.</p>
-                    <Link href="/contact" className="inline-block bg-white text-green-600 font-semibold px-6 py-2 rounded-lg hover:bg-green-50 transition-colors">
+                    <Link href="/contact" className="inline-block bg-card text-primary font-semibold px-6 py-2 rounded-lg hover:bg-muted transition-colors">
                       Claim Offer
                     </Link>
                   </div>
@@ -263,7 +266,7 @@ export default function Home() {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+       <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
               {/* Header */}
@@ -281,15 +284,15 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20" style={{ backgroundColor: '#0A0A0A' }}>
+    <section className="pt-24 pb-20" style={{ backgroundColor: '#0A0A0A' }}>
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto">
-              <div className="bg-white rounded-3xl p-12 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-lg">
+              <div className="bg-card rounded-3xl p-12 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-lg">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                  <h2 className="text-3xl md:text-4xl font-bold text-card-foreground mb-4">
                     Ready to Transform Your Business with AI?
                   </h2>
-                  <p className="text-gray-600 text-lg mb-6">
+                  <p className="text-muted-foreground text-lg mb-6">
                     Connect with our AI experts for a free consultation and discover how you can accelerate your digital transformation.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4">

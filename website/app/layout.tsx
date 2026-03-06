@@ -11,7 +11,7 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Saksham AI - Practical AI Solutions for SMEs",
+  title: "Saksham AI - Practical AI Solutions for Growing Businesses",
   description:
     "India-focused AI company helping SMEs adopt AI across sales, customer engagement, automation, and operations.",
   generator: "v0.app",
@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className={`${_geist.className} font-sans antialiased`}>
         <Navbar />
         {children}
